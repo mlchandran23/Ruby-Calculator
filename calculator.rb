@@ -139,7 +139,7 @@ class Calculator
 			file.write("%d", x)
 		end
 	end
-	flie.close
+	file.close
     end
 
     def gen_sqrs(a,b) #prints all square numbers within the range a to b to a file
@@ -157,8 +157,17 @@ class Calculator
     end
 
     def process() 
-        sub
-        54
+        
+        #check the first 4 indeces to see if it is a dataset function
+        substr = @input[0, 3]
+        isData = /(mean|maxi|mode|mini|medi)/
+
+        if(substr =~ isData)
+            data_processes()
+        else
+            math_processes()
+        end
+
     end
 
 end
