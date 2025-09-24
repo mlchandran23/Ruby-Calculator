@@ -12,4 +12,9 @@ root = TkRoot.new(title: "Calculator", padx: 300, pady: 200)
     }
 end
 
+btn_add = TkButton.new(root) do
+    text "+"
+    
+
+
 Tk.mainloop

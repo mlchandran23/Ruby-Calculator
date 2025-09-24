@@ -1,18 +1,22 @@
 class Calculator
 
-=begin  i dont know if we really need these methods
     def add(a,b)
-            return a + b
-        end
+        return a + b
+    end
 
-        def subtract(a,b)
-            return a - b  
-        end
+    def subtract(a,b)
+        return a - b  
+    end
 
-        def multiply(a,b)
-            return a * b  
+    def multiply(a,b)
+        return a * b  
+    end
+
+    def divide(a, b)
+        if(b.equals(0) == false) do
+            a / b
         end
-=end
+    end
 
     def exponent(a , b)
         return a ** b
