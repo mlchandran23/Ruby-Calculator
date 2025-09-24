@@ -10,6 +10,7 @@ root.geometry("300x200")
 
 root.resizable(false,false)
 
+entry_var = TkVariable.new
 calc_display = TkEntry.new(display) do
     textvariable entry_var
     font "Arial 12 bold"
@@ -41,7 +42,7 @@ btn_sub = TkButton.new(button_frame) do
 end
 
 btn_mult = TkButton.new(button_frame) do
-    text "+"
+    text "*"
     command proc {entry_var.value += "*"}
     grid(row:2, column:3, padx:1, pady:1)
 end
@@ -77,32 +78,32 @@ btn_temp = TkButton.new(button_frame) do
 end
 
 #factorial
-factorialButton = TkButton.new(root){
+factorialButton = TkButton.new(button_frame)do
     text "!"
-    command proc {display.text += "!"}
-    grid(row: 2, column: 0, padx: 5, pady: 5)
-}
+    command proc {entry_var.value +="!"}
+    grid(row: 3, column: 0, padx: 1, pady: 1)
+end
 
 #mode
-modeButton = TkButton.new(root){
+modeButton = TkButton.new(button_frame)do
     text "mode"
-    command proc {display.text += "mode("}
-    grid(row: 2, column: 3, padx: 5, pady: 5)
-}
+    command proc {entry_var.value +="mode("}
+    grid(row: 3, column: 3, padx: 1, pady: 1)
+end
 
 #mean
-meanButton = TkButton.new(root){
+meanButton = TkButton.new(button_frame)do
     text "mean"
-    command proc {display.text += "mean("}
-    grid(row: 2, column: 4, padx: 5, pady: 5)
-}
+    command proc {entry_var.value +="mean("}
+    grid(row: 3, column: 4, padx: 1, pady: 1)
+end
 
 #maximum
-maximumButton = TkButton.new(root){
+maximumButton = TkButton.new(button_frame)do
     text "maximum"
-    command proc {display.text += "maximum("}
-    grid(row: 2, column: 5, padx: 5, pady: 5)
-}
+    command proc {entry_var.value +="maximum("}
+    grid(row: 3, column: 5, padx: 1, pady: 1)
+end
 
 
 
