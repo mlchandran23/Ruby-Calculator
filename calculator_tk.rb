@@ -8,7 +8,7 @@ display.pack(side: 'top', fill: 'x')
 
 root.geometry("575x250")
 
-#root.resizable(false,false)
+root.resizable(false,false)
 
 entry_var = TkVariable.new
 calc_display = TkEntry.new(display) do
