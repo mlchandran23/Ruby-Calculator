@@ -153,7 +153,7 @@ end
 isPrimeButton = TkButton.new(button_frame)do
     text "prime?"
     width 7
-    command proc{entry_var.value = "prime?("}
+    command proc{entry_var.value = "isprime?("}
     grid(row: 2, column: 5, padx: 1, pady: 1)
 end
 
