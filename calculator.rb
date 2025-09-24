@@ -48,8 +48,44 @@ class Calculator
         if sorted_data.length % 2 == 1
             return sorted_data[(sorted_data.length / 2) + 1]
         else
-            return (sorted_data[(sorted_data.length / 2)] * orted_data[(sorted_data.length / 2) + 1]) / 2
+            return (sorted_data[(sorted_data.length / 2)] * sorted_data[(sorted_data.length / 2) + 1]) / 2
     end
+
+	def mode(data) #returns the mode
+		return nil if data.empty?
+		mode = data[0]
+
+		frequency = Hash.new(0)
+		data.each do |num|
+			frequency[num]+=1
+		end
+
+		frequency.each do |num, occurances|
+			if occurances > frequency[mode]		 
+				mode = num
+			end	
+		end
+
+		return mode
+
+	end
+
+	def maximum(data)
+		return data.max
+	end
+
+	def gen_fibonacci(limit)
+		file = File.open("fibonacci.txt", "w")
+		a = 0
+	        b = 1
+		
+		while a <= limit
+			file.write("%d ", a)
+			a, b = b, a + b
+		end
+		file.close	
+	end	
+
 
     def is_prime(a) #returns whether the given number is prime or not
         if a <= 1
@@ -88,6 +124,16 @@ class Calculator
             end
         end
         file.close
+    end
+
+    def gen_odd(a,b) #prints to a file all odd numbers within the range a to b
+	file = File.open("odd.txt", "W")
+	(a...b).each do |x|
+		if (x % 2 = 1)
+			file.write("%d", x)
+		end
+	end
+	flie.close
     end
 
     def gen_sqrs(a,b) #prints all square numbers within the range a to b to a file
