@@ -77,7 +77,17 @@ class Calculator
 	end
 
 	def maximum(data)
-		return data.max
+		return nil if data.empty 
+
+		max = data[0]
+
+		data.each do |num|
+			if max < num
+				max = num
+			end	
+		end
+
+		return max
 	end
 
 	def gen_fibonacci(limit)
