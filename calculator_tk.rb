@@ -76,10 +76,46 @@ btn_temp = TkButton.new(button_frame) do
     grid(row: 2, column: 8, padx: 1, pady: 1)
 end
 
+#factorial
+factorialButton = TkButton.new(root){
+    text "!"
+    command proc {display.text += "!"}
+    grid(row: 2, column: 0, padx: 5, pady: 5)
+}
+
+#mode
+modeButton = TkButton.new(root){
+    text "mode"
+    command proc {display.text += "mode("}
+    grid(row: 2, column: 3, padx: 5, pady: 5)
+}
+
+#mean
+meanButton = TkButton.new(root){
+    text "mean"
+    command proc {display.text += "mean("}
+    grid(row: 2, column: 4, padx: 5, pady: 5)
+}
+
+#maximum
+maximumButton = TkButton.new(root){
+    text "maximum"
+    command proc {display.text += "maximum("}
+    grid(row: 2, column: 5, padx: 5, pady: 5)
+}
 
 
 
-    
+
+
+
+
+
+
+
+
+
+
 
 
 Tk.mainloop
