@@ -180,7 +180,6 @@ class Calculator
     end
 
     def process() 
-<<<<<<< HEAD
         
         #check the first 4 indeces to see if it is a dataset function
         substr = @input[0, 3]
@@ -189,13 +188,9 @@ class Calculator
         if(substr =~ isData)
             data_processes()
         else
-            math_processes()
+            #math_processes()
         end
 
-=======
-        substr = @input[0, 4]
-        54
->>>>>>> main
     end
 
     def data_processes() #checks first 3 letters of the text, grabs the numbers from the string and converts to an integer array, sends the array to the appropriate method

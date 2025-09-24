@@ -7,7 +7,7 @@ root = TkRoot.new(title: "Calculator")
 display = TkFrame.new(root)
 display.pack(side: 'top', fill: 'x')
 
-root.geometry("575x250")
+root.geometry("500x225")
 
 root.resizable(false,false)
 
