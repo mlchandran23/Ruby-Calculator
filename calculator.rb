@@ -170,7 +170,7 @@ class Calculator
     end
 
     def process() 
-        sub
+        substr = @input[0, 4]
         54
     end
 
