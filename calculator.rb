@@ -1,5 +1,9 @@
 class Calculator
 
+    def initialize(input)
+        @input = input
+    end
+
     def add(a,b)
         return a + b
     end
@@ -13,7 +17,7 @@ class Calculator
     end
 
     def divide(a, b)
-        if(b.equals(0) == false) do
+        if(b.equals(0) == false) 
             a / b
         end
     end
@@ -27,6 +31,7 @@ class Calculator
             a = a * -1
         
         return a
+        end
     end
 
     def percentage(a,b) # b is the smaller number here
@@ -36,11 +41,11 @@ class Calculator
     def factorial(a)
         i = 1
         result = 1
-        for i..a do
-            result = result * i
+        (i..a).each do |x|
+            result = result * x
         end
 
-        return result
+        result
     end
 
     def median(data) # is it sorted
@@ -49,6 +54,7 @@ class Calculator
             return sorted_data[(sorted_data.length / 2) + 1]
         else
             return (sorted_data[(sorted_data.length / 2)] * sorted_data[(sorted_data.length / 2) + 1]) / 2
+        end
     end
 
 	def mode(data) #returns the mode
@@ -129,7 +135,7 @@ class Calculator
     def gen_odd(a,b) #prints to a file all odd numbers within the range a to b
 	file = File.open("odd.txt", "W")
 	(a...b).each do |x|
-		if (x % 2 = 1)
+		if (x % 2 == 1)
 			file.write("%d", x)
 		end
 	end
@@ -150,6 +156,9 @@ class Calculator
         (((a - 32) * 5) / 9)
     end
 
-    
+    def process() 
+        printf("%s", @input)
+        54
+    end
 
 end
