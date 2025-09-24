@@ -1,4 +1,5 @@
 require 'tk'
+require './calculator'
 
 
 root = TkRoot.new(title: "Calculator")
@@ -193,7 +194,10 @@ end
 enterButton = TkButton.new(button_frame)do
     text "="
     command proc{entry_var.value = "="}
+    command proc{entry_var.value = Calculator.new(entry_var.value).process()}
+
     grid(row: 4, column: 3, padx: 1, pady: 1)
+
 end
 
 genSquareButton = TkButton.new(button_frame)do
