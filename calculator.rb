@@ -157,7 +157,7 @@ class Calculator
     end
 
     def process() 
-        printf("%s", @input)
+        sub
         54
     end
 
