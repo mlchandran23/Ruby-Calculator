@@ -24,6 +24,34 @@ btn_add = TkButton.new(root) do
     pack
 end
 
+btn_sub = TkButton.new(root) do
+    text "-"
+    command proc {display.text += "-"}
+    pack
+end
+
+btn_mult = TkButton.new(root) do
+    text "+"
+    command proc {display.text += "*"}
+    pack
+end
+
+btn_div = TkButton.new(root) do
+    text "/"
+    command proc {display.text += "/"}
+    pack
+end
+
+btn_abs = TkButton.new(root) do
+    text "abs"
+    command proc {display.text += "|"}
+    pack
+end
+
+btn_
+
+
+
     
 
 
