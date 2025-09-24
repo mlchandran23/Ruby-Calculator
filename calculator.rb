@@ -51,9 +51,9 @@ class Calculator
     def median(data) # is it sorted
         sorted_data = data.sort
         if sorted_data.length % 2 == 1
-            return sorted_data[(sorted_data.length / 2) + 1]
+            return sorted_data[(sorted_data.length / 2)]
         else
-            return (sorted_data[(sorted_data.length / 2)] * sorted_data[(sorted_data.length / 2) + 1]) / 2
+            return (sorted_data[(sorted_data.length / 2) - 1] * sorted_data[(sorted_data.length / 2)]) / 2
         end
     end
 
@@ -156,9 +156,55 @@ class Calculator
         (((a - 32) * 5) / 9)
     end
 
+    def mean(data)
+        num = 0
+        data.each do |x|
+            num += x
+        end
+        num / (data.length() -1)
+    end 
+
+    def minimum(data) 
+        sortedData = data.sort
+        sortedData[0]
+    end
+
     def process() 
         sub
         54
     end
+
+    def data_processes() #checks first 3 letters of the text, grabs the numbers from the string and converts to an integer array, sends the array to the appropriate method
+        substr = @input[0,3]
+        case substr
+        when "med"
+            subVal = @input[7..-2]
+            strArr = subVal.split(' ')
+            numArr = strArr.map(&:to_i)
+            median(numArr)
+        when "mod"
+            subVal = @input[5..-2]
+            strArr = subVal.split(' ')
+            numArr = strArr.map(&:to_i)
+            mode(numArr)
+        when "mea"
+            subVal = @input[5..-2]
+            strArr = subVal.split(' ')
+            numArr = strArr.map(&:to_i)
+            mean(numArr)
+        when "min"
+            subVal = @input[8..-2]
+            strArr = subVal.split(' ')
+            numArr = strArr.map(&:to_i)
+            minimum(numArr)
+        when "max"
+            subVal = @input[8..-2]
+            strArr = subVal.split(' ')
+            numArr = strArr.map(&:to_i)
+            maximum(numArr)
+        end
+    end
+
+
 
 end
