@@ -6,7 +6,7 @@ class Calculator
 
     def math_processes()
         string = @input
-
+        puts string 
         # delete spaces for easier parsing
         shrt_string = string.delete(" ")
 
@@ -21,27 +21,31 @@ class Calculator
             # digits
             if char =~ /\d/
                 num = ""
-                while i < shrt_string.length && shrt_string[i] == /[\d\.]/
+                while i < shrt_string.length && shrt_string[i] =~ /[\d\.]/
                     num << shrt_string[i]
                     i += 1
                 end
                 parts << num
-                
-            end   
+                  
             
             #things like sin, cos, functions
-            if char =~ /[a-zA-Z]/
-                func = ""
-                while i < shrt_string.length || shrt_string[i] != ")"
+            elsif char =~ /[a-zA-Z]/
+                    func = ""
+                    while i < shrt_string.length && shrt_string[i] != ")"
+                        func << shrt_string[i]
+                        i += 1
+                    end
+
                     func << shrt_string[i]
-                    i += 1
-                end
-                parts << func
-            end 
-            
-            # everything else could either be an operator or (, , | we can just put char in the list
-            parts << char
-            i += 1
+                    i += 1 # get that last closing parantheses
+
+                    parts << func 
+
+            else
+                # everything else could either be an operator or (, , | we can just put char in the list
+                parts << char
+                i += 1
+            end
         end
 
         puts parts
@@ -56,41 +60,46 @@ class Calculator
 
 
         # looking for parantheses and from there recursing back again over
-        if expr.include?("(") # will check for parantheses still in list if so keep recursing
-            expr.each_with_index do |value, i|
-                if value == ")"
-                    right_para = i
-                
-                    right_para.downto(0) do |j|
-                        if expr[j] == "("
-                            left_para = j
-                        end
-                    end
-                    sub = math_ops(expr[left_para+1 .. right_para-1])
-                    
-                end
-            end
+        while expr.include?("(") # will check for parantheses still in list if so keep recursing
+            right_para = expr.index(")")
+            left_para = right_para.downto(0).find { |i| expr[i] == "("}
+
+            sub = math_ops(expr[left_para + 1 .. right_para - 1]) # recurse on the sub array 
+
+            expr[left_para..right_para] = sub # fill in our old array with the finished sub, after math operations have been done on it
         end   
 
+    
+        # passed recursion, now we need to send actual math 
         
-
-        # from here we should be left with just numbers, # work with PEMDAS
-        expr.each_with_index do |value, i|
-            case value
-            
-            when "+"
-                add(expr[i-1].to_i, expr[i+1].to_i)
-            when "-"
-                subtract(Integer(expr[i-1]), Integer(expr[i+1]))
+        # for each operator make sure to do it in order as long as we have + and - before / and * we are good
+        i = 0
+        while i < expr.length
+            case expr[i]
             when "*"
-                multiply(Integer(expr[i-1]), Integer(expr[i+1]))
+                result = multiply(expr[i-1].to_i, expr[i+1].to_i)
+                expr[i-1..i+1] = result.to_s
+                i = 0 # restart 
             when "/"
-                divide(Integer(expr[i-1]), Integer(expr[i+1]))
-            when "!"
-                factorial(Integer(expr[i-1]), Integer(expr[i+1]))
-
+                result = divide(expr[i-1].to_i, expr[i+1].to_i)
+                expr[i-1..i+1] = result.to_s
+                i = 0
+            when "+"
+                result = add(expr[i-1].to_i, expr[i+1].to_i)
+                expr[i-1..i+1] = result.to_s
+                i = 0
+            when "-"
+                result = subtract(expr[i-1].to_i, expr[i+1].to_i)
+                expr[i-1..i+1] = result.to_s
+                i = 0
+            else
+                i += 1
             end
+            
         end
+
+        return expr[0].to_i
+        
     end
 
     def add(a,b)
