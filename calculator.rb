@@ -77,7 +77,7 @@ class Calculator
 	end
 
 	def maximum(data)
-		return nil if data.empty 
+		return nil if data.empty? 
 
 		max = data[0]
 
@@ -171,7 +171,7 @@ class Calculator
         data.each do |x|
             num += x
         end
-        num / (data.length() -1)
+        num / (data.length())
     end 
 
     def minimum(data) 
@@ -183,7 +183,7 @@ class Calculator
         
         #check the first 4 indeces to see if it is a dataset function
         substr = @input[0, 3]
-        isData = /(mean|maxi|mode|mini|medi)/
+        isData = /(mea|max|mod|min|med)/
 
         if(substr =~ isData)
             data_processes()
