@@ -4,71 +4,6 @@ class Calculator
         @input = input
     end
 
-    def math_processes(string)
-        # delete spaces for easier parsing
-        shrt_string = string.delete(" ")
-
-        # break our string up into an array
-        parts = []
-        i = 0
-
-        # iterate through each char and put into seperate 
-        while i < shrt_string.length
-            char = shrt_string[i]
-
-            # digits
-            if char == /|d/
-                num = ""
-                while i < shrt_string.length && shrt_string[i] == /[\d\.]/
-                    num << shrt_string[i]
-                    i += 1
-                end
-                parts << num
-                
-            end   
-            
-            #things like sin, cos, functions
-            if char == /[a-zA-Z]/
-                func = ""
-                while i < shrt_string.length && shrt_string != ")"
-                    func << shrt_string[i]
-                    i += 1
-                end
-                parts << func
-            end 
-            
-            # everything else could either be an operator or (, , | we can just put char in the list
-            parts << char
-        end
-
-        # now we can go thru the string and recursively evaluate parantheses using this filled in array
-        math_ops(parts)
-
-    end
-
-    def math_ops(expr)
-
-        # looking for parantheses and from there recursing back again over
-        if expr.include?("(") # will check for parantheses still in list if so keep recursing
-            array.each_with_index do |value, i|
-                left_para = 0
-                right_para = 0
-                
-
-                # reurcisve call
-                math_ops() # that part of the array
-            end
-        end   
-
-        # look for sin cos and tan and all that
-        if expr.include?("")
-
-
-        # from here we should be left with just numbers
-
-
-    end
-
     def add(a,b)
         return a + b
     end
@@ -99,8 +34,8 @@ class Calculator
         end
     end
 
-    def percentage(a,b) # b is the smaller number here
-        return (b/a) * 10
+    def percentage(a,b) 
+        return (a/b) * 100
     end
 
     def factorial(a)
@@ -161,7 +96,7 @@ class Calculator
 	        b = 1
 		
 		while a <= limit
-			file.write("%d ", a)
+			file.write(" ", a)
 			a, b = b, a + b
 		end
 		file.close	
@@ -189,9 +124,9 @@ class Calculator
 
     def gen_prime(a) #prints to a file all prime numbers less than a
         file = File.open("primes.txt", "w")
-        (2..a).each do |x|
+        (2...a).each do |x|
             if(is_prime(x) == true)
-                file.write("%d ", x)
+                file.write(" ", x)
             end
         end
         file.close
@@ -199,19 +134,19 @@ class Calculator
 
     def gen_even(a,b) #prints to a file all even numbers within the range a to b
         file = File.open("evens.txt", "w")
-        (a...b).each do |x|
+        (a..b).each do |x|
             if(x % 2 == 0)
-                file.write("%d ", x)
+                file.write(" ", x)
             end
         end
         file.close
     end
 
     def gen_odd(a,b) #prints to a file all odd numbers within the range a to b
-	file = File.open("odd.txt", "W")
-	(a...b).each do |x|
+	file = File.open("odd.txt", "w")
+	(a..b).each do |x|
 		if (x % 2 == 1)
-			file.write("%d", x)
+			file.write(" ", x)
 		end
 	end
 	file.close
@@ -220,8 +155,8 @@ class Calculator
     def gen_sqrs(a,b) #prints all square numbers within the range a to b to a file
         file = File.open("squares.txt", "w")
         (a...b).each do |x|
-            if(Math.sqrt(x).integer? == true)
-                file.write("%d ", x)
+            if(Math.sqrt(x) % 1 == 0)
+                file.write(" ", x)
             end
         end
         file.close
@@ -266,6 +201,119 @@ class Calculator
         end
 
     end
+
+    def math_processes() 
+        theData = /abs|tem|!|Fn|isp|odd|eve|pri|per|squ|exp|sqr|cbr|log|tan|sin|cos|bin|oct|hex/
+        if(@input =~ (theData))
+            case @input
+            when /abs/
+                vals = @input.scan(/\((.*?)\)/)
+                num = vals[0][0].to_f
+                absolute(num)
+            when /tem/
+                vals = @input.scan(/\((.*?)\)/)
+                num = vals[0][0].to_f
+                far_to_cel(num)
+            when /!/
+                text = @input.split('!').first
+                num = text.to_f
+                factorial(num)
+            when /Fn/
+                vals = @input.scan(/\((.*?)\)/)
+                num = vals[0][0].to_f
+                gen_fibonacci(num)
+                temp = "generating fibonnacci sequence"
+            when /isp/
+                vals = @input.scan(/\((.*?)\)/)
+                num = vals[0][0].to_f
+                answ = is_prime(num)
+                if (answ == true)
+                    return "true"
+                else
+                    return "false"
+                end
+            when /odd/
+                vals = @input.scan(/\((.*?)\)/)
+                num = vals[0][0]
+                strArr = num.split(' ')
+                numArr = strArr.map(&:to_i)
+                gen_odd(numArr[0], numArr[1])
+                temp = "generating odds"
+            when /eve/
+                vals = @input.scan(/\((.*?)\)/)
+                num = vals[0][0]
+                strArr = num.split(' ')
+                numArr = strArr.map(&:to_i)
+                gen_even(numArr[0], numArr[1])
+                temp = "generating evens"
+            when /pri/
+                vals = @input.scan(/\((.*?)\)/)
+                num = vals[0][0].to_f
+                gen_prime(num)
+                temp = "generating primes"
+            when /per/
+                vals = @input.scan(/\((.*?)\)/)
+                num = vals[0][0]
+                strArr = num.split(' ')
+                numArr = strArr.map(&:to_f)
+                text = percentage(numArr[0], numArr[1])
+                ans = text.to_s
+                ans += "%"
+            when /squ/
+                vals = @input.scan(/\((.*?)\)/)
+                num = vals[0][0]
+                strArr = num.split(' ')
+                numArr = strArr.map(&:to_i)
+                gen_sqrs(numArr[0], numArr[1])
+                temp = "generating squares"
+            when /exp/
+                vals = @input.scan(/\((.*?)\)/)
+                num = vals[0][0]
+                strArr = num.split(' ')
+                numArr = strArr.map(&:to_i)
+                exponent(numArr[0], numArr[1])
+            when /sqr/
+                vals = @input.scan(/\((.*?)\)/)
+                num = vals[0][0].to_f
+                Math.sqrt(num)
+            when /cbr/
+                vals = @input.scan(/\((.*?)\)/)
+                num = vals[0][0].to_f
+                Math.cbrt(num)
+            when /log/
+                vals = @input.scan(/\((.*?)\)/)
+                num = vals[0][0]
+                strArr = num.split(' ')
+                numArr = strArr.map(&:to_i)
+                Math.log(numArr[1], numArr[0])
+            when /sin/
+                vals = @input.scan(/\((.*?)\)/)
+                num = vals[0][0].to_f
+                Math.sin(num)
+            when /cos/
+                vals = @input.scan(/\((.*?)\)/)
+                num = vals[0][0].to_f
+                Math.cos(num)
+            when /tan/
+                vals = @input.scan(/\((.*?)\)/)
+                num = vals[0][0].to_f
+                Math.tan(num)
+            when /bin/
+                vals = @input.scan(/\((.*?)\)/)
+                num = vals[0][0].to_i
+                num.to_s(2)
+            when /oct/
+                vals = @input.scan(/\((.*?)\)/)
+                num = vals[0][0].to_i
+                num.to_s(8)
+            when /hex/
+                vals = @input.scan(/\((.*?)\)/)
+                num = vals[0][0].to_i
+                num.to_s(16)
+            end
+        end
+    end
+    
 
     def data_processes() #checks first 3 letters of the text, grabs the numbers from the string and converts to an integer array, sends the array to the appropriate method
         substr = @input[0,3]

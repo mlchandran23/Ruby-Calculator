@@ -133,7 +133,7 @@ end
 fibonacciButton = TkButton.new(button_frame)do
     text "Fₙ"
     bg "dark gray"
-    command proc{entry_var.value = "Fₙ("}
+    command proc{entry_var.value = "Fn("}
     width 3
     grid(row:3, column: 6, padx:1, pady: 1)
 end
@@ -177,7 +177,7 @@ genPrimeButton = TkButton.new(button_frame)do
     text "prime"
     bg "dark gray"
     width 3
-    command proc{entry_var.value = "prime?("}
+    command proc{entry_var.value = "prime("}
     grid(row: 2, column: 6, padx: 1, pady: 1)
 end
 
