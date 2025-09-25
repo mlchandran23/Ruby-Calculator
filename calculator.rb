@@ -4,7 +4,9 @@ class Calculator
         @input = input
     end
 
-    def math_processes(string)
+    def math_processes()
+        string = @input
+
         # delete spaces for easier parsing
         shrt_string = string.delete(" ")
 
@@ -17,7 +19,7 @@ class Calculator
             char = shrt_string[i]
 
             # digits
-            if char == /|d/
+            if char =~ /\d/
                 num = ""
                 while i < shrt_string.length && shrt_string[i] == /[\d\.]/
                     num << shrt_string[i]
@@ -28,9 +30,9 @@ class Calculator
             end   
             
             #things like sin, cos, functions
-            if char == /[a-zA-Z]/
+            if char =~ /[a-zA-Z]/
                 func = ""
-                while i < shrt_string.length && shrt_string != ")"
+                while i < shrt_string.length || shrt_string[i] != ")"
                     func << shrt_string[i]
                     i += 1
                 end
@@ -39,8 +41,10 @@ class Calculator
             
             # everything else could either be an operator or (, , | we can just put char in the list
             parts << char
+            i += 1
         end
 
+        puts parts
         # now we can go thru the string and recursively evaluate parantheses using this filled in array
         math_ops(parts)
 
@@ -48,28 +52,45 @@ class Calculator
 
     def math_ops(expr)
 
-        # look thru 
-        
+        # we need to handle sin and all that
+
 
         # looking for parantheses and from there recursing back again over
         if expr.include?("(") # will check for parantheses still in list if so keep recursing
-            array.each_with_index do |value, i|
-                left_para = 0
-                right_para = 0
+            expr.each_with_index do |value, i|
+                if value == ")"
+                    right_para = i
                 
-
-                # recurcisve call
-                math_ops() # that part of the array
+                    right_para.downto(0) do |j|
+                        if expr[j] == "("
+                            left_para = j
+                        end
+                    end
+                    sub = math_ops(expr[left_para+1 .. right_para-1])
+                    
+                end
             end
         end   
 
-        # look for sin cos and tan and all that
-        if expr.include?("")
+        
 
+        # from here we should be left with just numbers, # work with PEMDAS
+        expr.each_with_index do |value, i|
+            case value
+            
+            when "+"
+                add(expr[i-1].to_i, expr[i+1].to_i)
+            when "-"
+                subtract(Integer(expr[i-1]), Integer(expr[i+1]))
+            when "*"
+                multiply(Integer(expr[i-1]), Integer(expr[i+1]))
+            when "/"
+                divide(Integer(expr[i-1]), Integer(expr[i+1]))
+            when "!"
+                factorial(Integer(expr[i-1]), Integer(expr[i+1]))
 
-        # from here we should be left with just numbers
-
-
+            end
+        end
     end
 
     def add(a,b)
