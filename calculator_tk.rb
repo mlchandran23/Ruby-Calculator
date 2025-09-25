@@ -9,7 +9,7 @@ display.pack(side: 'top', fill: 'x')
 
 root.geometry("575x250")
 
-#root.resizable(false,false)
+root.resizable(false,false)
 
 entry_var = TkVariable.new
 calc_display = TkEntry.new(display) do
@@ -18,6 +18,7 @@ calc_display = TkEntry.new(display) do
     pack(padx: 10, pady: 20)
 end
 
+calc_display.state = "readonly"
 
 button_frame = TkFrame.new(root)
 button_frame.pack(side: 'top', fill: 'both', expand: true)
@@ -131,7 +132,8 @@ end
 
 fibonacciButton = TkButton.new(button_frame)do
     text "Fₙ"
-    command proc{entry_var.value = "Fₙ("}
+    bg "dark gray"
+    command proc{entry_var.value = "Fn("}
     width 3
     grid(row:3, column: 6, padx:1, pady: 1)
 end
@@ -151,12 +153,13 @@ end
 isPrimeButton = TkButton.new(button_frame)do
     text "prime?"
     width 7
-    command proc{entry_var.value = "prime?("}
+    command proc{entry_var.value = "isprime?("}
     grid(row: 2, column: 5, padx: 1, pady: 1)
 end
 
 oddButton = TkButton.new(button_frame)do
     text "odd"
+    bg "dark gray"
     width 3
     command proc{entry_var.value = "odd("}
     grid(row: 0, column: 6, padx: 1, pady: 1)
@@ -164,6 +167,7 @@ end
 
 evenButton = TkButton.new(button_frame)do
     text "even"
+    bg "dark gray"
     width 3
     command proc{entry_var.value = "even("}
     grid(row: 1, column: 6, padx: 1, pady: 1)
@@ -171,8 +175,9 @@ end
 
 genPrimeButton = TkButton.new(button_frame)do
     text "prime"
+    bg "dark gray"
     width 3
-    command proc{entry_var.value = "prime?("}
+    command proc{entry_var.value = "prime("}
     grid(row: 2, column: 6, padx: 1, pady: 1)
 end
 
@@ -202,6 +207,7 @@ end
 
 genSquareButton = TkButton.new(button_frame)do
     text "square"
+    bg "dark gray"
     width 3
     command proc{entry_var.value = "square("}
     grid(row: 4, column: 6, padx: 1, pady: 1)
