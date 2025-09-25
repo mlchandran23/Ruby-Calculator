@@ -125,7 +125,7 @@ class Calculator
 	end
 
 	def maximum(data)
-		return nil if data.empty?
+		return nil if data.empty??
 
 		max = data[0]
 
@@ -245,7 +245,7 @@ class Calculator
         if(substr =~ isData)
             data_processes()
         else
-            math_processes(@input)
+            #math_processes(@input)
         end
 
     end

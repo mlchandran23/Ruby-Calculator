@@ -7,7 +7,7 @@ root = TkRoot.new(title: "Calculator")
 display = TkFrame.new(root)
 display.pack(side: 'top', fill: 'x')
 
-root.geometry("575x250")
+root.geometry("500x225")
 
 root.resizable(false,false)
 
@@ -195,7 +195,7 @@ percentButton = TkButton.new(button_frame)do
     grid(row: 3, column: 5, padx: 1, pady: 1)
 end
 
-#needs handling
+#handles the entry
 enterButton = TkButton.new(button_frame)do
     text "="
     command proc{entry_var.value = "="}
