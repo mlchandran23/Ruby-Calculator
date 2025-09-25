@@ -1,9 +1,10 @@
 #Usage Intructions:
 This is a calculator and works as a way to do basic calculations, generate numbers, and find data points in a set
 To use the calculator 
-  1. Each perenthases must be closed
+  1. Each parentheses must be closed
   2. When using a function that takes a data set include a space between each number inside the function call
   3. Generate Fibonacci, Generate Odd Numbers, Generate Even Numbers, Generate All Prime Numbers, and Generate Square Numbers all print to there own file
+  4. The functions cannot be used in arithmatic. For example you can't do sin(5) - 2  
   
 
 #Functions:
