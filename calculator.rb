@@ -6,7 +6,10 @@ class Calculator
 
     def math_ops(expr)
 
-        # we need to handle sin and all that
+        if expr.count("(") != expr.count(")")
+            return "Invalid Expression"
+        end
+
 
 
         # looking for parantheses and from there recursing back again over
@@ -18,6 +21,8 @@ class Calculator
 
             expr[left_para..right_para] = sub # fill in our old array with the finished sub, after math operations have been done on it
         end   
+
+        
 
     
         # passed recursion, now we need to send actual math 
@@ -48,7 +53,7 @@ class Calculator
             
         end
 
-        return expr[0].to_i
+        return expr[0]
         
     end
 
@@ -65,8 +70,10 @@ class Calculator
     end
 
     def divide(a, b)
-        if(b.equals(0) == false) 
-            a / b
+        if(b != 0) 
+            return a / b
+        else
+            return "divide by zero error"
         end
     end
 
@@ -245,7 +252,7 @@ class Calculator
         if(substr =~ isData)
             data_processes()
         else
-            #math_processes(@input)
+            math_processes()
         end
 
     end
@@ -361,7 +368,7 @@ class Calculator
             end
         else
             string = @input
-            puts string 
+            #puts string 
             # delete spaces for easier parsing
             shrt_string = string.delete(" ")
 
@@ -403,7 +410,7 @@ class Calculator
                 end
             end
 
-            puts parts
+            #puts parts
             # now we can go thru the string and recursively evaluate parantheses using this filled in array
             math_ops(parts)
 
