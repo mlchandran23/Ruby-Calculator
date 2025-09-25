@@ -197,34 +197,34 @@ class Calculator
         if(substr =~ isData)
             data_processes()
         else
-            math_processes()
+            math_processes(@input)
         end
 
     end
 
-    def math_processes() 
+    def math_processes(input) 
         theData = /abs|tem|!|Fn|isp|odd|eve|pri|per|squ|exp|sqr|cbr|log|tan|sin|cos|bin|oct|hex/
-        if(@input =~ (theData))
-            case @input
+        if(input =~ (theData))
+            case input
             when /abs/
-                vals = @input.scan(/\((.*?)\)/)
+                vals = input.scan(/\((.*?)\)/)
                 num = vals[0][0].to_f
                 absolute(num)
             when /tem/
-                vals = @input.scan(/\((.*?)\)/)
+                vals = input.scan(/\((.*?)\)/)
                 num = vals[0][0].to_f
                 far_to_cel(num)
             when /!/
-                text = @input.split('!').first
+                text = input.split('!').first
                 num = text.to_f
                 factorial(num)
             when /Fn/
-                vals = @input.scan(/\((.*?)\)/)
+                vals = input.scan(/\((.*?)\)/)
                 num = vals[0][0].to_f
                 gen_fibonacci(num)
                 temp = "generating fibonnacci sequence"
             when /isp/
-                vals = @input.scan(/\((.*?)\)/)
+                vals = input.scan(/\((.*?)\)/)
                 num = vals[0][0].to_f
                 answ = is_prime(num)
                 if (answ == true)
@@ -233,26 +233,26 @@ class Calculator
                     return "false"
                 end
             when /odd/
-                vals = @input.scan(/\((.*?)\)/)
+                vals = input.scan(/\((.*?)\)/)
                 num = vals[0][0]
                 strArr = num.split(' ')
                 numArr = strArr.map(&:to_i)
                 gen_odd(numArr[0], numArr[1])
                 temp = "generating odds"
             when /eve/
-                vals = @input.scan(/\((.*?)\)/)
+                vals = input.scan(/\((.*?)\)/)
                 num = vals[0][0]
                 strArr = num.split(' ')
                 numArr = strArr.map(&:to_i)
                 gen_even(numArr[0], numArr[1])
                 temp = "generating evens"
             when /pri/
-                vals = @input.scan(/\((.*?)\)/)
+                vals = input.scan(/\((.*?)\)/)
                 num = vals[0][0].to_f
                 gen_prime(num)
                 temp = "generating primes"
             when /per/
-                vals = @input.scan(/\((.*?)\)/)
+                vals = input.scan(/\((.*?)\)/)
                 num = vals[0][0]
                 strArr = num.split(' ')
                 numArr = strArr.map(&:to_f)
@@ -260,56 +260,61 @@ class Calculator
                 ans = text.to_s
                 ans += "%"
             when /squ/
-                vals = @input.scan(/\((.*?)\)/)
+                vals = input.scan(/\((.*?)\)/)
                 num = vals[0][0]
                 strArr = num.split(' ')
                 numArr = strArr.map(&:to_i)
                 gen_sqrs(numArr[0], numArr[1])
                 temp = "generating squares"
             when /exp/
-                vals = @input.scan(/\((.*?)\)/)
+                vals = input.scan(/\((.*?)\)/)
                 num = vals[0][0]
                 strArr = num.split(' ')
                 numArr = strArr.map(&:to_i)
                 exponent(numArr[0], numArr[1])
             when /sqr/
-                vals = @input.scan(/\((.*?)\)/)
+                vals = input.scan(/\((.*?)\)/)
                 num = vals[0][0].to_f
                 Math.sqrt(num)
             when /cbr/
-                vals = @input.scan(/\((.*?)\)/)
+                vals = input.scan(/\((.*?)\)/)
                 num = vals[0][0].to_f
                 Math.cbrt(num)
             when /log/
-                vals = @input.scan(/\((.*?)\)/)
+                vals = input.scan(/\((.*?)\)/)
                 num = vals[0][0]
                 strArr = num.split(' ')
                 numArr = strArr.map(&:to_i)
                 Math.log(numArr[1], numArr[0])
             when /sin/
-                vals = @input.scan(/\((.*?)\)/)
+                vals = input.scan(/\((.*?)\)/)
                 num = vals[0][0].to_f
                 Math.sin(num)
             when /cos/
-                vals = @input.scan(/\((.*?)\)/)
+                vals = input.scan(/\((.*?)\)/)
                 num = vals[0][0].to_f
                 Math.cos(num)
             when /tan/
-                vals = @input.scan(/\((.*?)\)/)
+                vals = input.scan(/\((.*?)\)/)
                 num = vals[0][0].to_f
                 Math.tan(num)
             when /bin/
-                vals = @input.scan(/\((.*?)\)/)
+                vals = input.scan(/\((.*?)\)/)
                 num = vals[0][0].to_i
                 num.to_s(2)
             when /oct/
-                vals = @input.scan(/\((.*?)\)/)
+                vals = input.scan(/\((.*?)\)/)
                 num = vals[0][0].to_i
                 num.to_s(8)
             when /hex/
-                vals = @input.scan(/\((.*?)\)/)
+                vals = input.scan(/\((.*?)\)/)
                 num = vals[0][0].to_i
                 num.to_s(16)
+            end
+        else
+            
+            else
+                input
             end
         end
     end
