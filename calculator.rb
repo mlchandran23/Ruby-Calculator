@@ -48,6 +48,9 @@ class Calculator
 
     def math_ops(expr)
 
+        # look thru 
+        
+
         # looking for parantheses and from there recursing back again over
         if expr.include?("(") # will check for parantheses still in list if so keep recursing
             array.each_with_index do |value, i|
@@ -55,7 +58,7 @@ class Calculator
                 right_para = 0
                 
 
-                # reurcisve call
+                # recurcisve call
                 math_ops() # that part of the array
             end
         end   
