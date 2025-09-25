@@ -125,7 +125,7 @@ class Calculator
 	end
 
 	def maximum(data)
-		return nil if data.empty??
+		return nil if data.empty?
 
 		max = data[0]
 
