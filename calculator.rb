@@ -4,6 +4,71 @@ class Calculator
         @input = input
     end
 
+    def math_processes(string)
+        # delete spaces for easier parsing
+        shrt_string = string.delete(" ")
+
+        # break our string up into an array
+        parts = []
+        i = 0
+
+        # iterate through each char and put into seperate 
+        while i < shrt_string.length
+            char = shrt_string[i]
+
+            # digits
+            if char == /|d/
+                num = ""
+                while i < shrt_string.length && shrt_string[i] == /[\d\.]/
+                    num << shrt_string[i]
+                    i += 1
+                end
+                parts << num
+                
+            end   
+            
+            #things like sin, cos, functions
+            if char == /[a-zA-Z]/
+                func = ""
+                while i < shrt_string.length && shrt_string != ")"
+                    func << shrt_string[i]
+                    i += 1
+                end
+                parts << func
+            end 
+            
+            # everything else could either be an operator or (, , | we can just put char in the list
+            parts << char
+        end
+
+        # now we can go thru the string and recursively evaluate parantheses using this filled in array
+        math_ops(parts)
+
+    end
+
+    def math_ops(expr)
+
+        # looking for parantheses and from there recursing back again over
+        if expr.include?("(") # will check for parantheses still in list if so keep recursing
+            array.each_with_index do |value, i|
+                left_para = 0
+                right_para = 0
+                
+
+                # reurcisve call
+                math_ops() # that part of the array
+            end
+        end   
+
+        # look for sin cos and tan and all that
+        if expr.include?("")
+
+
+        # from here we should be left with just numbers
+
+
+    end
+
     def add(a,b)
         return a + b
     end
