@@ -77,7 +77,7 @@ class Calculator
 	end
 
 	def maximum(data)
-		return nil if data.empty 
+		return nil if data.empty?
 
 		max = data[0]
 
@@ -171,20 +171,28 @@ class Calculator
         data.each do |x|
             num += x
         end
-        num / (data.length() -1)
+        num / (data.length())
     end 
 
     def minimum(data) 
-        sortedData = data.sort
-        sortedData[0]
+        return nil if data.empty?
+
+		min = data[0]
+
+		data.each do |num|
+			if min > num
+				min = num
+			end	
+		end
+
+		return min
     end
 
     def process() 
-<<<<<<< HEAD
         
         #check the first 4 indeces to see if it is a dataset function
         substr = @input[0, 3]
-        isData = /(mean|maxi|mode|mini|medi)/
+        isData = /(mea|max|mod|min|med)/
 
         if(substr =~ isData)
             data_processes()
@@ -192,10 +200,6 @@ class Calculator
             math_processes()
         end
 
-=======
-        substr = @input[0, 4]
-        54
->>>>>>> main
     end
 
     def data_processes() #checks first 3 letters of the text, grabs the numbers from the string and converts to an integer array, sends the array to the appropriate method
@@ -204,27 +208,27 @@ class Calculator
         when "med"
             subVal = @input[7..-2]
             strArr = subVal.split(' ')
-            numArr = strArr.map(&:to_i)
+            numArr = strArr.map(&:to_f)
             median(numArr)
         when "mod"
             subVal = @input[5..-2]
             strArr = subVal.split(' ')
-            numArr = strArr.map(&:to_i)
+            numArr = strArr.map(&:to_f)
             mode(numArr)
         when "mea"
             subVal = @input[5..-2]
             strArr = subVal.split(' ')
-            numArr = strArr.map(&:to_i)
+            numArr = strArr.map(&:to_f)
             mean(numArr)
         when "min"
             subVal = @input[8..-2]
             strArr = subVal.split(' ')
-            numArr = strArr.map(&:to_i)
+            numArr = strArr.map(&:to_f)
             minimum(numArr)
         when "max"
             subVal = @input[8..-2]
             strArr = subVal.split(' ')
-            numArr = strArr.map(&:to_i)
+            numArr = strArr.map(&:to_f)
             maximum(numArr)
         end
     end
